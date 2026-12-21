@@ -1,5 +1,7 @@
 # Lab 9 · Misinformation in a heterogeneous online population
 
+[Simulation](laboratorio9.py) · [Tests](test_laboratorio9.py) · [Project overview](README.md)
+
 **Question.** If the platform can protect 600 users a day, should it prioritize the people most likely to believe a claim or the people whose posts reach the most readers?
 
 In the simulated network, **hub priority plus 21 days of throttling** gives the smallest peak. The share of users spreading the claim peaks at 0.311%, down from 5.110% under ordinary moderation. The recommendation depends on network structure. Removing the extra weight on hub posts reverses the ranking of the two targeted campaigns.

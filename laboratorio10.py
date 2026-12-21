@@ -194,11 +194,13 @@ def cube_trial(job):
              (isolated & boundary).sum(), diameter)]
 
 
-def bootstrap(graph, initial):
-    """Synchronous two-neighbor activation. Count only rounds that change state."""
+def bootstrap(graph, initial, *, history=None):
+    """Run synchronous two-neighbor activation, optionally saving states from round 0."""
     active = np.array(initial, dtype=bool, copy=True)
     rounds = 0
     while True:
+        if history is not None:
+            history.append(active.copy())
         new = (graph @ active >= 2) & ~active
         if not new.any():
             return np.count_nonzero(active), rounds
@@ -221,11 +223,17 @@ def cascade_threshold(graph, uniforms):
     return ordered[high - 1]
 
 
-def bootstrap_trial(trial):
+def bootstrap_inputs(trial):
+    """Recreate the graph and coupled seed draws for one recorded trial."""
     n = 10_000
     rng = np.random.default_rng([SEED, 4, trial])
-    graph = SpatialGrid(rng.random((n, 3)), cube_radius(n, 3)).graph()
-    uniforms = rng.random(n)
+    points = rng.random((n, 3))
+    graph = SpatialGrid(points, cube_radius(n, 3)).graph()
+    return points, graph, rng.random(n)
+
+
+def bootstrap_trial(trial):
+    _, graph, uniforms = bootstrap_inputs(trial)
     threshold = cascade_threshold(graph, uniforms)
     rows = []
     for p0 in DENSITIES:

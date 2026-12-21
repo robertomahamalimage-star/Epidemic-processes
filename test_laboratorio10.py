@@ -80,6 +80,12 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual(lab.bootstrap(graph, [1, 0, 0, 0, 0, 0]), (1, 0))
         self.assertEqual(lab.bootstrap(graph, np.ones(6)), (6, 0))
 
+    def test_history_includes_initial_state_and_each_changing_round(self):
+        graph = lab.adjacency(4, [0, 1, 1, 2], [2, 2, 3, 3])
+        history = []
+        self.assertEqual(lab.bootstrap(graph, [1, 1, 0, 0], history=history), (4, 2))
+        np.testing.assert_array_equal(history, [[1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]])
+
     def test_threshold_strictly_over_95_percent(self):
         # A clique of 19 activates with two seeds. The isolated 20th must be seeded.
         graph = lab.adjacency(20, *np.triu_indices(19, k=1))

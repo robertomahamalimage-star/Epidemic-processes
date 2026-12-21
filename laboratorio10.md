@@ -2,7 +2,7 @@
 
 How much connectivity does a network need to form a giant component, connect every vertex or sustain an activation cascade? These experiments distinguish the three events. All logarithms are natural. Graphs are simple and undirected. $C_1$ and $C_2$ denote **component sizes** in decreasing order, including ties. A connected graph has $C_2=0$. Diameter entries are conditional on connectivity. A dash means no connected graph was observed.
 
-[Simulation](laboratorio10.py) · [Analysis and plots](plot_laboratorio10.py) · [Tests](test_laboratorio10.py) · [Trial data](lab10/)
+[Simulation](laboratorio10.py) · [Analysis and plots](plot_laboratorio10.py) · [Tests](test_laboratorio10.py) · [Trial data](lab10/) · [Project overview](README.md)
 
 ## 1. Random bipartite graphs
 
@@ -177,6 +177,10 @@ Every run reached at least 9,997 active vertices. Complete activation is more de
 Define the finite-size critical density $p_c$ by a 50% chance of ending with **strictly more than 95%** active. All five assigned probabilities are already above the observed transition. To resolve it, sort the uniforms on each graph. The final active set grows monotonically as seeds are added. Binary search finds the smallest prefix whose closure exceeds 9,500 vertices. The last uniform in this prefix is the trial's threshold, and the empirical distribution of those 201 thresholds gives the probability curve in the right panel above.
 
 The sample median is **$p_c\approx0.001076$ (0.108%)**, about 11 initial seeds in expectation. A distribution-free 95% interval for the median from the 87th and 115th ordered thresholds is **0.0992% to 0.1226%**. The ranks follow from the $\mathrm{Binomial}(201,1/2)$ distribution of the number of thresholds below the population median. This estimate applies to the specified finite graph ensemble and success criterion. It does not imply a threshold for complete activation or an infinite-size limit.
+
+### Replaying the median trial
+
+In trial 108, the first 11 seeds activated no additional vertices. Including the next seed activated 4,426 vertices by round 10 and all 10,000 by round 20. The [illustration](lab10/cascade.png) projects the same 3D coordinates at each step. Run `python -m lab10.cascade` to recreate it from the recorded threshold and trial seed.
 
 ## Reproduction
 
